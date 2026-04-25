@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UnityFinance
 
-## Getting Started
+Private shared finance and budgeting app for two predetermined users: Pouria and My Darling 💖.
 
-First, run the development server:
+## Stack
+
+- Next.js 16
+- TypeScript
+- Tailwind CSS 4
+- shadcn-style reusable UI primitives
+- Supabase Auth + PostgreSQL + Realtime ready structure
+- Recharts
+- React Big Calendar
+- Vercel-ready deployment setup
+
+## MVP included
+
+- Protected login flow with two-user allowlist
+- Shared workspace shell and responsive fintech dashboard
+- Monthly budget planning with fixed and percentage categories
+- Categories, subcategories, vendors, and purpose types structure
+- Expense and income recording
+- Recurring items and calendar reminders
+- Goals tracking with linked contribution progress
+- Insights charts and trend analysis
+- Settings and shared profile management
+- Supabase schema, RLS policies, and seed starter files
+
+## Local setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Copy environment variables:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Add your Supabase project values:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+4. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If Supabase env vars are not configured yet, the app still runs in demo mode with a cookie-based gated login so you can review the full product flow immediately.
 
-## Learn More
+- `pouria@unityfinance.app`
+- `darling@unityfinance.app`
+- Demo password: any non-empty password
 
-To learn more about Next.js, take a look at the following resources:
+Once Supabase is configured, `/api/demo-login` attempts a real `signInWithPassword` call first and still enforces the two-user allowlist.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Supabase setup notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create a Supabase project.
+2. Enable Email + Password auth.
+3. Create exactly two auth users for:
+   - `pouria@unityfinance.app`
+   - `darling@unityfinance.app`
+4. Run the SQL in [supabase/migrations/0001_init.sql](/Users/puri/Desktop/Monitorting%20Costs%20and%20Investments/duo-finance/supabase/migrations/0001_init.sql:1)
+5. Run the starter data in [supabase/seed.sql](/Users/puri/Desktop/Monitorting%20Costs%20and%20Investments/duo-finance/supabase/seed.sql:1)
+6. Insert matching `profiles` and `workspace_members` rows for the two auth users.
+7. Enable Supabase Realtime on:
+   - `transactions`
+   - `monthly_budgets`
+   - `budget_categories`
+   - `goals`
+   - `recurring_items`
+   - `calendar_events`
 
-## Deploy on Vercel
+## Folder structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/app`: routes and API handlers
+- `src/components`: app shell, pages, and reusable UI components
+- `src/lib`: finance logic, demo data, constants, types, and Supabase helpers
+- `src/providers`: client state provider for MVP interactivity
+- `supabase`: schema and seed SQL
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Notes
+
+- The UI follows the light-first fintech direction from your references: navy primary actions, soft surfaces, rounded cards, and spacious analytics panels.
+- The current MVP uses local persisted state in the browser for immediate usability before a Supabase project is attached.
+- The schema and route protection are already structured so you can swap page data reads and writes to Supabase queries incrementally.
+
+## Vercel deployment
+
+1. Push this project to GitHub.
+2. Import it into Vercel.
+3. Add the same environment variables from `.env.local`.
+4. Deploy.
+5. After deployment, configure your Supabase auth redirect URLs for the Vercel domain.
